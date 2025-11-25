@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - SIT</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js for attendance graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Siddaganga Institute of Technology</h1>
+  </header>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="login-container">
+    <h2>Student Login</h2>
+    <form id="loginForm">
+      <label for="usn">USN</label>
+      <input type="text" id="usn" placeholder="Enter USN" required>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" required>
+
+      <button type="submit">Login</button>
+      <p id="errorMsg" style="color: red; text-align: center; margin-top: 10px;"></p>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="dashboard-container hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <div>
+        <h2>Welcome, <span id="studentName"></span></h2>
+        <p>USN: <span id="studentUSN"></span></p>
+      </div>
+      <button id="logoutBtn" style="padding: 10px 20px; background: #ef4444; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Logout</button>
+    </div>
+    
+    <h3>Course Registration - Attendance Status</h3>
+    <div id="loadingMsg" style="text-align: center; padding: 20px; color: #666;">Loading courses...</div>
+    <table id="courseTableContainer" class="hidden">
+      <thead>
+        <tr>
+          <th>Course Code</th>
+          <th>Course Name</th>
+          <th>Attendance</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody id="courseTable"></tbody>
+    </table>
+
+    <!-- Attendance Graph -->
+    <div class="chart-container hidden" id="chartContainer">
+      <h3>Attendance Overview</h3>
+      <canvas id="attendanceChart"></canvas>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal hidden">
+      <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+        <h3 id="modalCourse"></h3>
+        <ul id="attendanceList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load the student dashboard script as module -->
+  <script type="module" src="student-dashboard.js"></script>
+</body>
+</html>
